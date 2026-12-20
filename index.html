@@ -51,6 +51,16 @@
     background-size: contain;
     background-color: #0a0500;
   }
+  .bg-video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center center;
+    pointer-events: none;
+    z-index: 0;
+  }
 
   /* Bartender clickable hotspot */
   .bartender-area {
@@ -150,6 +160,7 @@
   /* CORKBOARD — overlays the bulletin board in bg.jpg, hides original pinned notes */
   .corkboard {
     position: absolute;
+    z-index: 2;
     /* From find_corkboard.html: */
     left:   4.39%;
     top:    9.20%;
@@ -501,6 +512,10 @@
 <body>
 
 <div class="scene">
+  <video class="bg-video" autoplay loop muted playsinline poster="bg.jpg">
+    <source src="gemini_generated_video.mp4" type="video/mp4">
+  </video>
+
   <!-- Clickable bartender -->
   <div class="bartender-area" id="bartender"></div>
 
